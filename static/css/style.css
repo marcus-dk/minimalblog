@@ -47,9 +47,16 @@ h1 {
 }
 
 .post-item {
-    margin-bottom: 30px;
-    padding-bottom: 30px;
+    position: relative;
+    margin-bottom: 10px;
+    padding: 20px;
     border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+    border-radius: 8px;
+}
+
+.post-item:hover {
+    background-color: #f9f9f9;
 }
 
 .post-item:last-child {
@@ -68,7 +75,18 @@ h1 {
     text-decoration: none;
 }
 
-.post-title a:hover {
+/* Stretched link to make the whole item clickable */
+.post-title a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.post-item:hover .post-title a {
     text-decoration: underline;
 }
 
@@ -80,6 +98,7 @@ h1 {
 
 .post-excerpt {
     color: #666;
+    line-height: 1.6;
 }
 
 /* Post Content */
