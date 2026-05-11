@@ -1,0 +1,6 @@
+markdown2
+PyYAML
+Jinja2
+Pillow
+feedgen
+python-dateutil

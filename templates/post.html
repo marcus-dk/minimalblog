@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{ title }}</title>
+        <meta name="description" content="{{ description }}" />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="{{ title }}" />
+        <meta property="og:description" content="{{ description }}" />
+        {% if og_image %}
+        <meta property="og:image" content="{{ site_url }}{{ slug }}/{{ og_image }}" />
+        {% endif %}
+        <link rel="stylesheet" href="../static/css/style.css" />
+    </head>
+    <body>
+        <div class="page-container">
+            <a href="../" class="back-link">&larr; back</a>
+            <div class="post-header">
+                <h1>{{ title }}</h1>
+                <div class="post-date" style="color: #999; font-size: 0.9em; margin-bottom: 20px;">
+                    {{ date.strftime('%B %d, %Y').lower() }}
+                </div>
+            </div>
+            <div class="post-content">
+                {{ content }}
+            </div>
+        </div>
+    </body>
+</html>
